@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>كوكي... مريومة قلبي ❤️</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f001a, #300014, #4b0014, #1a000f);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    .section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+    .line {
+      margin: 20px 0;
+      font-size: 1.95rem;
+      line-height: 1.6;
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(40px);
+      transition: all 1.7s ease;
+    }
+    .line.visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+    input[type="password"] {
+      padding: 18px 40px;
+      font-size: 1.8rem;
+      border: 4px solid #ff1493;
+      border-radius: 50px;
+      width: 320px;
+      max-width: 90%;
+      text-align: center;
+      margin: 30px 0 30px;
+      outline: none;
+      background: rgba(255,255,255,0.08);
+      color: white;
+    }
+    input[type="password"]:focus {
+      border-color: #ff69b4;
+      box-shadow: 0 0 25px rgba(255,20,147,0.6);
+    }
+    .btn {
+      padding: 20px 80px;
+      font-size: 1.9rem;
+      background: linear-gradient(to right, #c71585, #ff1493);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(199,21,133,0.5);
+      transition: all 0.4s;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    .btn.visible {
+      opacity: 1;
+      transform: scale(1);
+      transition: all 0.8s ease-out;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px rgba(255,20,147,0.7);
+    }
+    h1 {
+      font-size: 3.2rem;
+      color: #ff69b4;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px rgba(255,105,180,0.7);
+    }
+    .heart {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.5;
+      pointer-events: none;
+      animation: floatHeart 16s infinite linear;
+    }
+    @keyframes floatHeart {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.6; }
+      100% { transform: translateY(-150vh) rotate(720deg); opacity: 0; }
+    }
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #ff69b4;
+      box-shadow: 0 0 30px rgba(255,105,180,0.6);
+      margin-bottom: 25px;
+    }
+    audio { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- الأغنية -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="kol-sana.mp3" type="audio/mpeg">
+    متصفحك مش بيدعم الصوت.
+  </audio>
+
+  <!-- قسم 1: الباسوورد + الصورة -->
+  <section id="login" class="section">
+    <!-- الصورة اللي اسمها 65 (غير الاسم لو مختلف) -->
+    <img src="65.jpg" alt="مريومة" class="profile-img" onerror="this.src='https://via.placeholder.com/180?text=صورة+65';">
+
+    <h1>حطي الباسوورد يا روحي 💕</h1>
+    <input type="password" id="pass" autocomplete="off"/>
+    <button class="btn" id="submitBtn">اتفضلي</button>
+
+    <script>
+      // قلوب طايرة
+      for(let i=0; i<20; i++){
+        let h = document.createElement('div');
+        h.className = 'heart';
+        h.innerHTML = ['❤️','💜','💖','🌹','💞'][Math.floor(Math.random()*5)];
+        h.style.left = Math.random()*100 + 'vw';
+        h.style.animationDuration = (10 + Math.random()*12) + 's';
+        h.style.animationDelay = Math.random()*8 + 's';
+        document.body.appendChild(h);
+      }
+    </script>
+  </section>
+
+  <!-- قسم 2: القصيدة -->
+  <section id="poem" class="section" style="display:none;">
+    <div>
+      <div class="line">وما كنت ممن يدخل العشق قلبه</div>
+      <div class="line">ولكن من يرى عيونك يعشق</div>
+      <div class="line">فكيف إذا ما زاد في الوصل قربها</div>
+      <div class="line">وأضحى الفؤاد من لهيبها يحترق</div>
+      <div class="line">تغار النجوم من ضياء جمالها</div>
+      <div class="line">وتخفي وجهها في الظلام لها</div>
+      <div class="line">وإن غَضِبت فالقلب يذوب خوفا منها</div>
+      <div class="line">وإن رَضِيت فالروح في النعيم تغرق</div>
+      <div class="line">فدع عنك فراقي يا لئيم فإنني</div>
+      <div class="line">أرى في هواك الجنة لا يفترق</div>
+    </div>
+    <button class="btn" id="nextToMsg">دوسي هنا يا روحي 💘</button>
+  </section>
+
+  <!-- قسم 3: الرسالة -->
+  <section id="message" class="section" style="display:none;">
+    <div>
+      <div class="line">كوكي... مريومة قلبي ❤️</div>
+      <div class="line">كل سنة وأنتِ طيبة يا حياتي،</div>
+      <div class="line">كل سنة وأنتِ عيدي اللي مش بيخلّص،</div>
+      <div class="line">كل سنة وأنتِ معايا، ودايمًا في بالي.</div>
+      <div class="line">إن شاء الله العيد الجاي تكوني حققتِ كل حلم نفسك فيه، وأكتر كمان.</div>
+      <div class="line">شكرًا يا روحي إنك موجودة في حياتي... دي أجمل عيدية أخدتها في الدنيا كلها.</div>
+      <div class="line">كل يوم معاكِ عيد بالنسبالي،</div>
+      <div class="line">أنتِ اللي ملّيتِ الدنيا فرح وسعادة، ومن غيرك ناقصة ومش مكتملة.</div>
+      <div class="line" style="font-size:3.8rem; margin-top:50px; color:#ff69b4; font-weight:bold;">بحبك يا أغلى حاجة عندي 💘</div>
+    </div>
+  </section>
+
+  <script>
+    const passInput = document.getElementById('pass');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function checkPass() {
+      const val = passInput.value.trim();
+
+      const possiblePasswords = [
+        '16/6/2005',
+        '1662005',
+        '16-6-2005',
+        '16 6 2005',
+        '16/06/2005',
+        '16/6/05',
+        '16062005',
+        '16.6.2005'
+      ];
+
+      const cleanedVal = val.replace(/[\s\/\-\.]/g, '').toLowerCase();
+
+      const isCorrect = possiblePasswords.some(pw => {
+        const cleanedPw = pw.replace(/[\s\/\-\.]/g, '').toLowerCase();
+        return cleanedVal === cleanedPw;
+      });
+
+      if (isCorrect) {
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('poem').style.display = 'flex';
+
+        setTimeout(() => {
+          const lines = document.querySelectorAll('#poem .line');
+          lines.forEach((el, i) => {
+            setTimeout(() => {
+              el.classList.add('visible');
+              if (i === lines.length - 1) {
+                setTimeout(() => {
+                  document.getElementById('nextToMsg').classList.add('visible');
+                }, 2500);
+              }
+            }, i * 2200 + 600);
+          });
+        }, 300);
+
+        const audio = document.getElementById('bgMusic');
+        audio.muted = false;
+        audio.play().catch(err => console.log("Play error:", err));
+      } else {
+        passInput.style.borderColor = '#ff0000';
+        setTimeout(() => passInput.style.borderColor = '#ff1493', 1200);
+        alert('الباسوورد غلط يا كوكي... جربي تاني 💔');
+      }
+    }
+
+    submitBtn.addEventListener('click', checkPass);
+    passInput.addEventListener('keyup', e => {
+      if (e.key === 'Enter') checkPass();
+    });
+
+    document.getElementById('nextToMsg').addEventListener('click', () => {
+      document.getElementById('poem').style.display = 'none';
+      document.getElementById('message').style.display = 'flex';
+      setTimeout(() => {
+        document.querySelectorAll('#message .line').forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 2000 + 500);
+        });
+      }, 300);
+    });
+
+    document.addEventListener('touchstart', function() {
+      document.getElementById('bgMusic').play().catch(()=>{});
+    }, {once: true});
+
+    submitBtn.addEventListener('click', () => {
+      document.getElementById('bgMusic').play().catch(()=>{});
+    });
+  </script>
+
+</body>
+</html>
